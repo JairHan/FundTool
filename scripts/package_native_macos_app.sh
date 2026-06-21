@@ -13,7 +13,7 @@ if [[ -z "$APP_NAME" ]]; then
   exit 1
 fi
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="$ROOT_DIR/build"
 NATIVE_BUILD_DIR="$BUILD_DIR/native"
 APP_BUNDLE="$NATIVE_BUILD_DIR/$APP_NAME.app"
@@ -24,7 +24,7 @@ APP_BINARY="$APP_MACOS/$EXECUTABLE_NAME"
 INFO_PLIST="$APP_CONTENTS/Info.plist"
 DMG_ROOT="$BUILD_DIR/native-dmgroot"
 DMG_PATH="$BUILD_DIR/${APP_NAME}-Native.dmg"
-ICON_SVG="$ROOT_DIR/Resources/${ICON_NAME}.svg"
+ICON_SVG="$ROOT_DIR/assets/${ICON_NAME}.svg"
 ICONSET_DIR="$BUILD_DIR/${ICON_NAME}.iconset"
 ICON_PREVIEW_PNG="$BUILD_DIR/${ICON_NAME}-1024.png"
 ICNS_PATH="$APP_RESOURCES/${ICON_NAME}.icns"
@@ -84,7 +84,6 @@ rm -rf "$APP_BUNDLE" "$DMG_ROOT" "$DMG_PATH"
 mkdir -p "$APP_MACOS" "$APP_RESOURCES" "$DMG_ROOT"
 cp "$BUILD_BINARY" "$APP_BINARY"
 chmod +x "$APP_BINARY"
-cp "$ROOT_DIR"/*.json "$APP_RESOURCES"/
 generate_app_icon "$ICON_SVG" "$ICONSET_DIR" "$ICON_PREVIEW_PNG" "$ICNS_PATH"
 
 cat >"$INFO_PLIST" <<PLIST

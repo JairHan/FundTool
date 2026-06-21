@@ -25,11 +25,12 @@ __pycache__/
 coverage.xml
 htmlcov/
 
-# Python virtual environments
+# Python virtual environments and packaging metadata
 .venv/
 venv/
 env/
 ENV/
+*.egg-info/
 
 # Build and packaged application output
 build/
@@ -38,6 +39,7 @@ dist/
 *.dmg
 
 # Local application data and caches
+apps/streamlit/data/
 favorite_funds.json
 fund_codes_cache.json
 invest_cache.json

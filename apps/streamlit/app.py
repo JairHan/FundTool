@@ -1,11 +1,10 @@
-import streamlit as st
-import pandas as pd
 import random
 
-from calculator import calc_profit_from_current_amount
-from data_fetch import fetch_fund_holdings, fetch_real_nav, fetch_sina_data
-from market import get_market_clock
-from storage import (
+import pandas as pd
+import streamlit as st
+
+from fond_web.core.calculator import calc_profit_from_current_amount
+from fond_web.repositories.json_storage import (
     add_favorite_fund,
     get_cached_fund_codes,
     load_favorite_funds,
@@ -16,7 +15,13 @@ from storage import (
     save_favorite_funds,
     save_invest_amts,
 )
-from styles import SIDEBAR_CSS
+from fond_web.services.fund_data import (
+    fetch_fund_holdings,
+    fetch_real_nav,
+    fetch_sina_data,
+)
+from fond_web.services.market_clock import get_market_clock
+from fond_web.ui.styles import SIDEBAR_CSS
 
 # 设置网页配置
 st.set_page_config(page_title="基金净值实时估算器", layout="wide")

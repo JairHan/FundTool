@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import sys
 from pathlib import Path
 
 
@@ -21,9 +22,17 @@ def get_data_dir():
     configured_dir = os.environ.get("FOND_DATA_DIR")
     if configured_dir:
         data_dir = Path(configured_dir).expanduser()
-        data_dir.mkdir(parents=True, exist_ok=True)
-        return data_dir
-    return Path.cwd()
+    elif sys.platform == "darwin":
+        data_dir = Path.home() / "Library" / "Application Support" / "Fond"
+    elif os.name == "nt":
+        app_data = os.environ.get("APPDATA")
+        data_dir = Path(app_data) / "Fond" if app_data else Path.home() / "AppData" / "Roaming" / "Fond"
+    else:
+        xdg_data_home = os.environ.get("XDG_DATA_HOME")
+        data_dir = Path(xdg_data_home) / "fond" if xdg_data_home else Path.home() / ".local" / "share" / "fond"
+
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir
 
 
 def resolve_data_path(file_path):
@@ -33,7 +42,7 @@ def resolve_data_path(file_path):
 
     data_path = get_data_dir() / path.name
     if os.environ.get("FOND_DATA_DIR") and not data_path.exists():
-        bundled_path = Path(__file__).resolve().parent / path.name
+        bundled_path = Path(__file__).resolve().parents[2] / "data" / path.name
         if bundled_path.exists():
             try:
                 shutil.copy2(bundled_path, data_path)
