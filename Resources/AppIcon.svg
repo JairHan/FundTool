@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1254" height="1254" viewBox="0 0 1254 1254">
+  <defs>
+    <!-- 图标主体阴影 -->
+    <filter id="iconShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow
+        dx="0"
+        dy="20"
+        stdDeviation="26"
+        flood-color="#000000"
+        flood-opacity="0.12"/>
+    </filter>
+
+    <!-- 绿色渐变 -->
+    <linearGradient
+      id="greenGradient"
+      x1="310" y1="720"
+      x2="760" y2="300"
+      gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22B9C7"/>
+      <stop offset="0.55" stop-color="#1ED2B4"/>
+      <stop offset="1" stop-color="#35D1AD"/>
+    </linearGradient>
+
+    <!-- 蓝色渐变 -->
+    <linearGradient
+      id="blueGradient"
+      x1="350" y1="520"
+      x2="950" y2="940"
+      gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#159CF1"/>
+      <stop offset="0.52" stop-color="#2478F4"/>
+      <stop offset="1" stop-color="#3153F3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 白色圆角底板 -->
+  <rect
+    x="145"
+    y="135"
+    width="965"
+    height="960"
+    rx="205"
+    fill="#FFFFFF"
+    stroke="#ECECEC"
+    stroke-width="1.5"
+    filter="url(#iconShadow)"/>
+
+  <!-- 绿色环形部分 -->
+  <path
+    d="M 767,336
+       L 753,324 L 722,312 L 697,305 L 645,297
+       L 593,298 L 571,301 L 536,309 L 502,321
+       L 462,341 L 418,373 L 382,410 L 357,445
+       L 336,485 L 320,529 L 310,582 L 309,639
+       L 315,681 L 328,727 L 388,667 L 389,656
+       L 386,636 L 386,596 L 391,565 L 397,543
+       L 406,519 L 423,487 L 438,466 L 461,441
+       L 491,417 L 527,397 L 563,384 L 592,378
+       L 609,376 L 652,377 L 691,385 L 725,398
+       L 741,399 L 749,397 L 760,391 L 767,384
+       L 774,370 L 774,351 Z"
+    fill="url(#greenGradient)"/>
+
+  <!-- 蓝色上升箭头和下半环 -->
+  <path
+    d="M 931,441
+       L 919,433 L 779,433 L 769,437 L 760,446
+       L 756,456 L 757,472 L 761,480 L 767,486
+       L 780,492 L 829,493 L 681,643 L 677,645
+       L 667,645 L 663,643 L 603,590 L 588,581
+       L 571,576 L 553,576 L 538,580 L 522,589
+       L 359,755 L 353,768 L 354,783 L 384,825
+       L 414,856 L 433,872 L 477,901 L 515,919
+       L 545,929 L 571,935 L 610,940 L 649,940
+       L 670,938 L 706,931 L 730,924 L 758,913
+       L 789,897 L 823,874 L 858,842 L 882,813
+       L 903,780 L 923,736 L 936,689 L 935,674
+       L 931,664 L 927,658 L 915,648 L 903,644
+       L 888,645 L 874,652 L 866,660 L 859,675
+       L 858,684 L 848,715 L 832,748 L 811,778
+       L 788,802 L 766,820 L 742,835 L 708,850
+       L 684,857 L 640,863 L 604,862 L 563,854
+       L 537,845 L 499,825 L 470,803 L 445,777
+       L 445,764 L 447,760 L 554,652 L 559,650
+       L 567,650 L 571,652 L 627,702 L 642,712
+       L 661,718 L 682,718 L 706,709 L 739,678
+       L 874,540 L 875,583 L 880,597 L 887,604
+       L 896,609 L 910,610 L 920,607 L 931,597
+       L 936,585 L 935,449 Z"
+    fill="url(#blueGradient)"/>
+</svg>
